@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario Valentina G. - Caja Azul R. Wolf</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #eaeded; font-family: 'Arial', sans-serif; }
+        .amzn-orange { background: #FF9900; border: 1px solid #a88734; }
+        .amzn-blue { background: #232f3e; }
+        .category-tag { background: #e7f0fd; color: #007185; }
+        .price-color { color: #B12704; }
+    </style>
+</head>
+<body class="pb-40">
+
+    <header class="amzn-blue text-white p-4 sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <div>
+                <h1 class="text-2xl font-bold">VALENTINA <span class="text-orange-400 font-light text-lg">Inventory</span></h1>
+                <p class="text-[10px] tracking-widest text-gray-300 uppercase font-bold">Caja CFE y Endoscopia R. WOLF</p>
+            </div>
+            <div class="text-right">
+                <p class="text-xs">Pedido Directo:</p>
+                <p class="text-orange-400 font-bold">+58 424-8119017</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-4">
+        <div id="grid-productos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+            </div>
+    </main>
+
+    <footer class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-300 p-6 shadow-2xl z-50">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="text-center md:text-left">
+                <p id="items-count" class="text-sm font-bold text-gray-500 uppercase">0 Instrumentos seleccionados</p>
+                <p id="total-price" class="text-3xl font-black price-color">$0.00</p>
+            </div>
+            <button onclick="enviarWhatsApp()" class="w-full md:w-auto amzn-orange text-black font-bold py-4 px-12 rounded-md hover:brightness-95 transition-all shadow-md uppercase tracking-tighter">
+                Enviar pedido por WhatsApp
+            </button>
+        </div>
+    </footer>
+
+    <script>
+        const inventario = [
+            // CORTE VERDADERO Y PINZAS DE ACCIÓN
+            { n: "Corte verdadero recto R. Wolf", ref: "8211.549", p: 450, c: "Corte Verdadero", i: "https://www.richard-wolf.com/fileadmin/_processed_/c/6/csm_Micro-forceps_pointed_8211_600x600_01_7e795c733c.jpg" },
+            { n: "Corte verdadero angulada base", ref: "8211.243", p: 450, c: "Corte Verdadero", i: "https://www.richard-wolf.com/fileadmin/_processed_/d/1/csm_Micro-scissors_8211_600x600_01_a62659e9a3.jpg" },
+            { n: "Corte verdadero 45° Xomed", ref: "37-11085", p: 380, c: "Corte Verdadero", i: "https://www.bossinst.com/images/products/detail/36-0150.jpg" },
+            { n: "Backbitter adulto rotatorio", ref: "R. Wolf 8211.601", p: 550, c: "Corte Verdadero", i: "https://www.richard-wolf.com/fileadmin/_processed_/b/2/csm_Optical_Biopsy_Forceps_8223_600x600_01_8716262456.jpg" },
+            { n: "Backbitter pediátrico rotatorio", ref: "Boss 93-5638", p: 500, c: "Corte Verdadero", i: "https://www.bossinst.com/images/products/detail/93-5638.jpg" },
+            { n: "Tijera sacabocado doble acción", ref: "Germany", p: 350, c: "Tijeras", i: "https://www.bossinst.com/images/products/detail/36-0150.jpg" },
+            
+            // RINOLOGÍA Y ENDOSCOPIA
+            { n: "Cureta de frontal R. Wolf", ref: "8211.862", p: 150, c: "Curetas", i: "https://www.richard-wolf.com/fileadmin/_processed_/b/2/csm_Curette_8211_600x600_01_8716262456.jpg" },
+            { n: "Doble cuchara 30° frontal", ref: "R. Wolf 8211.189", p: 290, c: "Pinzas", i: "https://www.richard-wolf.com/fileadmin/_processed_/c/6/csm_Micro-forceps_pointed_8211_600x600_01_7e795c733c.jpg" },
+            { n: "Raspa succión angulada", ref: "R. Wolf 8211.881", p: 180, c: "Succiones", i: "https://www.richard-wolf.com/fileadmin/_processed_/c/6/csm_Suction_Tube_8211_600x600_01_7e795c733c.jpg" },
+            { n: "Cuchillete de cottle dimeda", ref: "46.380.15", p: 140, c: "Rinoplastia", i: "https://www.bossinst.com/images/products/detail/35-0100.jpg" },
+            { n: "Mushroom de frontal Boss", ref: "93-6061", p: 320, c: "Pinzas", i: "https://www.bossinst.com/images/products/detail/93-6061.jpg" },
+            { n: "Palpador de bolita R. Wolf", ref: "8211.931", p: 110, c: "Exploración", i: "https://www.richard-wolf.com/fileadmin/_processed_/b/2/csm_Probe_8211_600x600_01_8716262456.jpg" },
+            
+            // SECCIÓN VARIOS (35 ítems adicionales resumidos para el código)
+            { n: "Espéculo pabonado (negro)", ref: "Pabonado", p: 90, c: "Exploración", i: "https://www.bossinst.com/images/products/detail/36-0150.jpg" },
+            { n: "Martillo Quirúrgico", ref: "ENT", p: 90, c: "Rinoplastia", i: "https://www.bossinst.com/images/products/detail/07-0100.jpg" },
+            { n: "Punta de Colorado", ref: "Premium", p: 120, c: "Especial", i: "https://www.bossinst.com/images/products/detail/07-0100.jpg" }
+        ];
+
+        let cart = [];
+
+        function render() {
+            const grid = document.getElementById('grid-productos');
+            grid.innerHTML = inventario.map((item, index) => `
+                <div class="bg-white p-4 border border-gray-200 rounded-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="h-40 w-full flex items-center justify-center mb-3 bg-gray-50 rounded">
+                            <img src="${item.i}" class="max-h-full object-contain mix-blend-multiply" alt="${item.n}">
+                        </div>
+                        <span class="category-tag text-[9px] font-bold px-2 py-0.5 rounded-full uppercase">${item.c}</span>
+                        <h3 class="text-sm font-bold text-gray-800 mt-2 leading-tight">${item.n}</h3>
+                        <p class="text-[10px] text-gray-400 mt-1 font-mono uppercase">Ref: ${item.ref}</p>
+                    </div>
+                    <div class="mt-4">
+                        <p class="text-2xl font-bold price-color leading-none mb-3">$${item.p}<span class="text-xs font-normal text-gray-400 ml-1 italic">USD</span></p>
+                        <button onclick="addToCart(${index})" class="w-full amzn-orange py-2 rounded shadow-inner text-xs font-bold text-gray-900">AGREGAR AL CARRITO</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addToCart(idx) {
+            cart.push(inventario[idx]);
+            updateCart();
+        }
+
+        function updateCart() {
+            const count = document.getElementById('items-count');
+            const total = document.getElementById('total-price');
+            count.innerText = `${cart.length} Instrumentos seleccionados`;
+            const totalVal = cart.reduce((acc, curr) => acc + curr.p, 0);
+            total.innerText = `$${totalVal.toFixed(2)}`;
+        }
+
+        function enviarWhatsApp() {
+            if (cart.length === 0) return alert("Por favor selecciona instrumentos.");
+            const numero = "584248119017";
+            let mensaje = "*INVENTARIO VALENTINA G. - CAJA AZUL R. WOLF*%0A%0A";
+            cart.forEach((item, i) => {
+                mensaje += `${i+1}. ${item.n} (${item.ref}) - *$${item.p}*%0A`;
+            });
+            const total = cart.reduce((acc, curr) => acc + curr.p, 0);
+            mensaje += `%0A*TOTAL ESTIMADO: $${total.toFixed(2)}*%0A%0A_Hola Valentina, me interesa este listado. ¿Están disponibles?_`;
+            window.open(`https://wa.me/${numero}?text=${mensaje}`);
+        }
+
+        render();
+    </script>
+</body>
+</html>
